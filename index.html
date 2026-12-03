@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartón · Dinámicas tu Hada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14061f;--panel:#220c35;--cell:#2e1049;--line:#b8893a;--gold:#f0c46a;--gold2:#c8963e;--text:#fbf3ff;--mute:#b9a3cc;--libre:#2e1049;--apart:#e9b53c;--pago:#2fae6b;--rojo:#e0566e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#4a1a78 0,transparent 60%),var(--bg);color:var(--text);font-family:'Nunito Sans',system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;line-height:1;margin:6px 0 2px;color:#fff;font-weight:600}
+h1 em{color:var(--gold);font-style:italic}
+.lema{color:var(--mute);margin:0 0 14px;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid #4a2670;border-radius:10px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem}
+.stat span{font-size:.72rem;color:var(--mute)}
+.stat.a b{color:var(--apart)}.stat.p b{color:var(--pago)}.stat.m b{color:var(--gold)}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+input,select,button{font:inherit}
+input[type=text],input[type=tel],input[type=search],input[type=date]{width:100%;background:#1a0a2b;border:1px solid #5a3380;color:var(--text);border-radius:10px;padding:10px 12px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{background:var(--cell);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn:hover{background:#3d1664}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a0f3f;border:0;font-weight:800}
+.btn.wa{background:#25d366;color:#04301a;border:0;font-weight:800}
+.btn.danger{border-color:var(--rojo);color:#ffb3c0}
+.legend{display:flex;gap:14px;font-size:.8rem;color:var(--mute);margin:4px 2px 10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:14px}
+.cell{aspect-ratio:1/1.08;background:var(--libre);border:1px solid var(--line);border-radius:8px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0;line-height:1}
+.cell .n{font-weight:800;font-size:clamp(.78rem,3.3vw,1.15rem)}
+.cell .w{font-size:clamp(.42rem,1.9vw,.62rem);margin-top:3px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.cell.a{background:var(--apart);color:#2c1a00;border-color:#ffe29a}
+.cell.p{background:var(--pago);color:#04240f;border-color:#8ff0bb}
+.cell.dim{opacity:.22}
+.cell.hit{box-shadow:0 0 0 3px #fff,0 0 14px 3px var(--gold)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools .btn{flex:1 1 140px;font-size:.88rem}
+details{background:var(--panel);border:1px solid #4a2670;border-radius:12px;margin-top:14px;padding:10px 12px}
+summary{cursor:pointer;font-weight:700}
+.f{display:grid;gap:8px;margin-top:10px}
+.f label{font-size:.78rem;color:var(--mute);display:block;margin-bottom:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet-bg{position:fixed;inset:0;background:rgba(5,0,12,.7);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sheet h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;margin:0 0 10px;color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:11px;border-radius:10px;border:2px solid #5a3380;background:#1a0a2b;color:var(--text);font-weight:800;cursor:pointer}
+.seg button.on.a{background:var(--apart);color:#2c1a00;border-color:#ffe29a}
+.seg button.on.p{background:var(--pago);color:#04240f;border-color:#8ff0bb}
+.acts{display:grid;gap:8px;margin-top:14px}
+.preview{background:#1a0a2b;border:1px dashed #5a3380;border-radius:10px;padding:10px;font-size:.82rem;color:var(--mute);white-space:pre-wrap;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#2a0f3f;font-weight:800;padding:10px 16px;border-radius:999px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.cli{margin-top:22px}.cli h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);margin:0 0 8px;font-size:1.7rem}
+.cli canvas{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:14px}
+textarea{font:inherit;width:100%;background:#1a0a2b;border:1px solid #5a3380;color:var(--text);border-radius:10px;padding:10px 12px;resize:vertical}
+.note{font-size:.78rem;color:var(--mute);margin:8px 2px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dinámicas <em>tu Hada</em></h1>
+  <p class="lema">Deja que la suerte haga su magia.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="sL">100</b><span>Libres</span></div>
+    <div class="stat a"><b id="sA">0</b><span>Apartados</span></div>
+    <div class="stat p"><b id="sP">0</b><span>Pagados</span></div>
+    <div class="stat m"><b id="sM">$0</b><span>Recaudado</span></div>
+  </div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Buscar por nombre, teléfono o número" aria-label="Buscar">
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--libre);border:1px solid var(--line)"></i>Libre</span>
+    <span><i style="background:var(--apart)"></i>Apartado (pendiente de pago)</span>
+    <span><i style="background:var(--pago)"></i>Pagado</span>
+  </div>
+
+  <div class="grid" id="grid" role="grid"></div>
+
+  <div class="tools">
+    <button class="btn gold" id="cpBoard">Copiar cartón para el grupo</button>
+    <button class="btn" id="cpList">Copiar lista de participantes</button>
+    <button class="btn" id="cpFree">Copiar números libres</button>
+  </div>
+  <p class="note">Toca un número para apartarlo, marcarlo como pagado o liberarlo. Todo se guarda en este dispositivo.</p>
+
+  <section class="cli">
+    <h2>Cartón para clientes</h2>
+    <canvas id="card" role="img" aria-label="Cartón para clientes"></canvas>
+    <div class="tools"><button class="btn gold" id="shareImg">Compartir imagen</button><button class="btn" id="dlImg">Descargar imagen</button></div>
+    <p class="note">No muestra nombres, teléfonos ni lo recaudado. Los premios y el valor se cambian en "Datos de la rifa".</p>
+  </section>
+
+  <details>
+    <summary>Datos de la rifa</summary>
+    <div class="f">
+      <div><label for="cRifa">Nombre de la rifa</label><input type="text" id="cRifa"></div>
+      <div class="row2">
+        <div><label for="cValor">Valor del puesto ($)</label><input type="tel" id="cValor" inputmode="numeric"></div>
+        <div><label for="cFecha">Fecha del sorteo</label><input type="date" id="cFecha"></div>
+      </div>
+      <div><label for="cPrem">Premios y su valor (uno por línea)</label><textarea id="cPrem" rows="4" placeholder="Premio mayor: $500.000&#10;Segundo premio: $100.000"></textarea></div>
+      <div><label for="cLot">Lotería que define al ganador</label><input type="text" id="cLot"></div>
+      <div><label for="cPref">Código de país (Colombia = 57)</label><input type="tel" id="cPref" inputmode="numeric"></div>
+      <button class="btn danger" id="reset">Nueva rifa (borra todos los números)</button>
+    </div>
+  </details>
+</div>
+
+<div class="sheet-bg" id="bg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT">
+    <h2 id="sT">Número 00</h2>
+    <div class="f">
+      <div><label for="fN">Nombre</label><input type="text" id="fN" placeholder="Ej: María"></div>
+      <div><label for="fT">WhatsApp</label><input type="tel" id="fT" inputmode="tel" placeholder="Ej: 3001234567"></div>
+      <div><label for="fX">Otros números para la misma persona (opcional)</label><input type="text" id="fX" placeholder="Ej: 07, 45, 80"></div>
+      <div class="seg" id="seg">
+        <button type="button" data-s="a" class="a on">Apartado</button>
+        <button type="button" data-s="p" class="p">Pagado</button>
+      </div>
+    </div>
+    <div class="preview" id="pv"></div>
+    <div class="acts">
+      <button class="btn wa" id="saveWa">Guardar y avisar por WhatsApp</button>
+      <button class="btn gold" id="saveOnly">Solo guardar</button>
+      <button class="btn danger" id="free">Liberar número</button>
+      <button class="btn" id="close">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var KEY='dth_carton_v1';
+var def={cfg:{rifa:'Dinámicas tu Hada',valor:7000,loteria:'',fecha:'',pref:'57',premios:''},nums:{}};
+var S=load();
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);o.cfg=Object.assign({},def.cfg,o.cfg||{});o.nums=o.nums||{};return o;}}catch(e){}return JSON.parse(JSON.stringify(def));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var cur=null,status='a';
+function pad(n){return (n<10?'0':'')+n}
+function money(v){return '$'+Number(v||0).toLocaleString('es-CO')}
+function digits(s){return String(s||'').replace(/\D/g,'')}
+function waPhone(t){var d=digits(t);if(!d)return '';if(d.length===10&&d[0]==='3')return (S.cfg.pref||'57')+d;return d;}
+function first(n){return (n||'').trim().split(/\s+/)[0]||''}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},1800);}
+
+function build(){var g=$('grid');g.innerHTML='';for(var i=0;i<100;i++){var b=document.createElement('button');b.className='cell';b.dataset.n=pad(i);b.type='button';g.appendChild(b);}
+g.addEventListener('click',function(e){var c=e.target.closest('.cell');if(c)openSheet(c.dataset.n);});}
+function render(){
+var q=$('q').value.trim().toLowerCase(),qd=digits(q),a=0,p=0;
+document.querySelectorAll('.cell').forEach(function(c){
+var n=c.dataset.n,r=S.nums[n];c.className='cell';
+var w='';
+if(r){c.classList.add(r.s);w=first(r.name)||r.phone.slice(-4);if(r.s==='a')a++;else p++;}
+c.innerHTML='<span class="n">'+n+'</span>'+(w?'<span class="w"></span>':'');
+if(w)c.querySelector('.w').textContent=w;
+if(q){var hit=n===q||n===pad(parseInt(qd||'x',10))&&qd.length<=2||(r&&((r.name||'').toLowerCase().indexOf(q)>-1||(qd.length>2&&digits(r.phone).indexOf(qd)>-1)));
+c.classList.add(hit?'hit':'dim');}
+});
+$('sL').textContent=100-a-p;$('sA').textContent=a;$('sP').textContent=p;$('sM').textContent=money(p*S.cfg.valor);
+drawCard();
+}
+
+function box(x,l,t,w,h,r,fill,stroke){x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.closePath();x.fillStyle=fill;x.fill();if(stroke){x.lineWidth=2;x.strokeStyle=stroke;x.stroke();}}
+function wrapText(x,text,max){var out=[],line='';String(text).split(/\s+/).forEach(function(w){var t=line?line+' '+w:w;if(line&&x.measureText(t).width>max){out.push(line);line=w;}else line=t;});if(line)out.push(line);return out;}
+function drawCard(){
+var cv=$('card'),x=cv.getContext('2d'),c=S.cfg,W=1080;
+var serif="'Cormorant Garamond',Georgia,serif",sans="'Nunito Sans',system-ui,sans-serif";
+var fT='600 78px '+serif,fP='600 36px '+sans;
+x.font=fT;var title=wrapText(x,c.rifa||'Rifa',980);
+x.font=fP;var prizes=[];String(c.premios||'').split('\n').forEach(function(l){if(l.trim())prizes=prizes.concat(wrapText(x,l.trim(),900));});
+var date=(c.loteria||c.fecha)?'Juega con '+(c.loteria||'lotería')+(c.fecha?' · '+fdate(c.fecha):''):'';
+x.font='600 32px '+sans;var dl=date?wrapText(x,date,980):[];
+var top=60+title.length*84,ph=prizes.length?90+prizes.length*48:0;
+var gy=top+100+(ph?ph+24:0)+dl.length*42+16;
+var H=gy+10*92+170;
+cv.width=W;cv.height=H;
+x.fillStyle='#14061f';x.fillRect(0,0,W,H);
+x.textAlign='center';x.textBaseline='middle';
+x.font=fT;x.fillStyle='#fff';title.forEach(function(l,i){x.fillText(l,540,80+i*84);});
+box(x,240,top,600,76,38,'#f0c46a');x.fillStyle='#2a0f3f';x.font='800 38px '+sans;x.fillText('Valor del puesto: '+money(c.valor),540,top+40,570);
+var y=top+100;
+if(ph){box(x,50,y,980,ph,24,'#220c35','#b8893a');x.fillStyle='#f0c46a';x.font='800 40px '+sans;x.fillText('🏆 Premios',540,y+42);x.fillStyle='#fbf3ff';x.font=fP;prizes.forEach(function(l,i){x.fillText(l,540,y+100+i*48);});y+=ph+24;}
+x.fillStyle='#b9a3cc';x.font='600 32px '+sans;dl.forEach(function(l,i){x.fillText(l,540,y+18+i*42);});
+for(var i=0;i<100;i++){var n=pad(i),r=S.nums[n],l=50+(i%10)*99,t=gy+Math.floor(i/10)*92;
+box(x,l,t,89,82,14,r?(r.s==='p'?'#2fae6b':'#e9b53c'):'#2e1049',r?(r.s==='p'?'#8ff0bb':'#ffe29a'):'#b8893a');
+x.fillStyle=r?(r.s==='p'?'#04240f':'#2c1a00'):'#fbf3ff';x.font='800 36px '+sans;x.fillText(n,l+44.5,t+43);}
+var ly=gy+920+36;x.textAlign='left';x.font='600 30px '+sans;
+[['Libre','#2e1049',190],['Apartado','#e9b53c',440],['Pagado','#2fae6b',730]].forEach(function(k){box(x,k[2],ly-15,30,30,6,k[1],'#b8893a');x.fillStyle='#fbf3ff';x.fillText(k[0],k[2]+44,ly+2);});
+x.textAlign='center';x.fillStyle='#f0c46a';x.font='italic 600 42px '+serif;x.fillText('Deja que la suerte haga su magia 🍀',540,ly+72);
+}
+function withImg(fn){$('card').toBlob(function(b){if(b)fn(b);else toast('No se pudo crear la imagen');},'image/png');}
+function download(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='carton-rifa.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);}
+$('dlImg').onclick=function(){withImg(download);};
+$('shareImg').onclick=function(){withImg(function(b){
+var f;try{f=new File([b],'carton-rifa.png',{type:'image/png'});}catch(e){}
+if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});}else{download(b);toast('Imagen descargada');}
+});};
+
+function msg(name,nums,st){
+var c=S.cfg,pl=nums.length>1,nm=first(name)||'',lista=nums.join(', ');
+var l1='¡Hola'+(nm?' '+nm:'')+'! ✨';
+var l2=st==='p'?
+ 'Tu '+(pl?'números':'número')+' *'+lista+'* de la rifa *'+c.rifa+'* '+(pl?'quedaron':'quedó')+' *PAGADO'+(pl?'S':'')+'* ✅ ¡Ya estás participando!':
+ 'Tu '+(pl?'números':'número')+' *'+lista+'* de la rifa *'+c.rifa+'* '+(pl?'quedaron':'quedó')+' *APARTADO'+(pl?'S':'')+'* ⏳ y '+(pl?'están':'está')+' *PENDIENTE DE PAGO*.';
+var l3=st==='a'?'Valor: '+money(c.valor*nums.length)+'.':'';
+var l4=(c.loteria||c.fecha)?'Juega con '+(c.loteria||'la lotería indicada')+(c.fecha?' el '+fdate(c.fecha):'')+'.':'';
+return [l1,l2,l3,l4,'🧚‍♀️ Deja que la suerte haga su magia 🍀'].filter(Boolean).join('\n');
+}
+function fdate(d){var p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
+function extras(){return $('fX').value.split(/[^0-9]+/).filter(Boolean).map(function(x){return pad(parseInt(x,10))}).filter(function(x){return x>='00'&&x<='99'&&x.length===2});}
+function nums(){var l=[cur].concat(extras());return l.filter(function(x,i){return l.indexOf(x)===i}).sort();}
+function preview(){$('pv').textContent=msg($('fN').value,nums(),status);}
+
+function openSheet(n){
+cur=n;var r=S.nums[n];status=r?r.s:'a';
+$('sT').textContent='Número '+n+(r?(r.s==='p'?' · pagado':' · apartado'):' · libre');
+$('fN').value=r?r.name:'';$('fT').value=r?r.phone:'';$('fX').value='';
+$('free').style.display=r?'block':'none';
+$('saveWa').textContent=r?'Guardar y reenviar mensaje':'Guardar y avisar por WhatsApp';
+setSeg();preview();$('bg').classList.add('on');
+}
+function setSeg(){document.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.s===status)});}
+function closeSheet(){$('bg').classList.remove('on');cur=null;}
+
+function commit(){
+var name=$('fN').value.trim(),ph=$('fT').value.trim(),ns=nums();
+if(!ph&&!name){toast('Escribe un nombre o un teléfono');return null;}
+var conflict=ns.filter(function(n){var r=S.nums[n];return r&&n!==cur&&digits(r.phone)!==digits(ph)});
+if(conflict.length){toast('Ya están ocupados: '+conflict.join(', '));return null;}
+ns.forEach(function(n){S.nums[n]={name:name,phone:ph,s:status,t:Date.now()};});
+save();render();return {ns:ns,name:name,ph:ph};
+}
+$('saveOnly').onclick=function(){var r=commit();if(r){toast('Guardado');closeSheet();}};
+$('saveWa').onclick=function(){
+var tel=waPhone($('fT').value);
+if(!tel){toast('Falta el número de WhatsApp');return;}
+var r=commit();if(!r)return;
+window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(msg(r.name,r.ns,status)),'_blank');
+closeSheet();
+};
+$('free').onclick=function(){if(cur&&confirm('¿Liberar el número '+cur+'?')){delete S.nums[cur];save();render();closeSheet();toast('Número liberado');}};
+$('close').onclick=closeSheet;
+$('bg').addEventListener('click',function(e){if(e.target===$('bg'))closeSheet();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){status=b.dataset.s;setSeg();preview();};});
+['fN','fT','fX'].forEach(function(i){$(i).addEventListener('input',preview);});
+$('q').addEventListener('input',render);
+
+function copy(t,ok){
+function done(){toast(ok)}
+try{navigator.clipboard.writeText(t).then(done,fb);}catch(e){fb();}
+function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){toast('No se pudo copiar');}a.remove();}
+}
+$('cpBoard').onclick=function(){
+var c=S.cfg,out=['🧚‍♀️ *'+c.rifa.toUpperCase()+'*','Valor del puesto: '+money(c.valor)];
+if(c.loteria||c.fecha)out.push('Juega con '+(c.loteria||'lotería')+(c.fecha?' · '+fdate(c.fecha):''));
+out.push('✅ pagado · 🟡 apartado','');
+for(var r=0;r<20;r++){var row=[];for(var k=0;k<5;k++){var n=pad(r*5+k),x=S.nums[n];row.push(n+(x?(x.s==='p'?'✅':'🟡'):''));}out.push(row.join('  |  '));}
+out.push('','Deja que la suerte haga su magia 🍀');
+copy(out.join('\n'),'Cartón copiado');
+};
+$('cpList').onclick=function(){
+var out=['📋 *Participantes · '+S.cfg.rifa+'*'];
+Object.keys(S.nums).sort().forEach(function(n){var r=S.nums[n];out.push(n+' · '+(r.name||'Sin nombre')+' · '+r.phone+' · '+(r.s==='p'?'PAGADO':'PENDIENTE'));});
+if(out.length===1)out.push('Aún no hay números apartados.');
+copy(out.join('\n'),'Lista copiada');
+};
+$('cpFree').onclick=function(){
+var f=[];for(var i=0;i<100;i++){if(!S.nums[pad(i)])f.push(pad(i));}
+copy('🍀 Números libres ('+f.length+'):\n'+f.join(', '),'Libres copiados');
+};
+
+var map={cRifa:'rifa',cValor:'valor',cLot:'loteria',cFecha:'fecha',cPref:'pref',cPrem:'premios'};
+Object.keys(map).forEach(function(id){var k=map[id];$(id).value=S.cfg[k];
+$(id).addEventListener('input',function(){S.cfg[k]=k==='valor'?(parseInt(digits(this.value),10)||0):this.value;save();render();});});
+$('reset').onclick=function(){if(confirm('Se borrarán todos los números de este cartón. ¿Continuar?')){S.nums={};save();render();toast('Cartón reiniciado');}};
+
+build();render();
+if(document.fonts){Promise.all([document.fonts.load("600 78px 'Cormorant Garamond'"),document.fonts.load("italic 600 42px 'Cormorant Garamond'"),document.fonts.load("800 36px 'Nunito Sans'"),document.fonts.load("600 36px 'Nunito Sans'")]).then(drawCard,drawCard);}
+})();
+</script>
+</body>
+</html>
